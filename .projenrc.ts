@@ -1,4 +1,4 @@
-import { typescript } from 'projen';
+import { github, typescript } from 'projen';
 import { NpmAccess } from 'projen/lib/javascript';
 
 const kplus = 'cdk8s-plus-33@^2.4.0';
@@ -13,6 +13,10 @@ const project = new typescript.TypeScriptProject({
   repository: 'https://github.com/bluedynamics/cdk8s-monitoring.git',
   homepage: 'https://bluedynamics.github.io/cdk8s-monitoring/',
   defaultReleaseBranch: 'main',
+  // Short-lived tokens from the bluedynamics-projen GitHub App (secrets
+  // PROJEN_APP_ID, PROJEN_APP_PRIVATE_KEY) for the upgrade PR and the
+  // self-mutation push, instead of a PROJEN_GITHUB_TOKEN PAT.
+  projenCredentials: github.GithubCredentials.fromApp(),
   projenrcTs: true,
   npmAccess: NpmAccess.PUBLIC,
   // Publish to npm from CI on every release, tokenless via npm Trusted Publishing
